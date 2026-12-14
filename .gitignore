@@ -1,0 +1,41 @@
+# Dependencias
+node_modules/
+npm-debug.log
+package-lock.json
+yarn.lock
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Cloudflare
+.wrangler/
+wrangler.toml.backup
+dist/
+build/
+
+# Archivos temporales
+*.tmp
+*.temp
+.cache/
+
+# Archivos de configuración local
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Backups
+*.bak
+*.backup

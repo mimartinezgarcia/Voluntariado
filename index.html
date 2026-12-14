@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Reparto de Asociaciones</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-button:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .preferences-container {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .preference-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        
+        .preference-row select {
+            flex: 1;
+        }
+        
+        .preference-number {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 30px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .info-message {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .report-section {
+            margin-bottom: 30px;
+        }
+        
+        .report-section h3 {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border-radius: 5px 5px 0 0;
+            margin-top: 20px;
+        }
+        
+        .report-content {
+            background: #f9f9f9;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .student-item {
+            background: white;
+            padding: 10px 15px;
+            margin: 5px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 3px;
+        }
+        
+        .student-item strong {
+            color: #333;
+        }
+        
+        .ciclo-badge {
+            display: inline-block;
+            background: #e0e0e0;
+            color: #333;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+        
+        .ciclo-admin { background: #fff3cd; color: #856404; }
+        .ciclo-dam { background: #d1ecf1; color: #0c5460; }
+        .ciclo-asir { background: #d4edda; color: #155724; }
+        .ciclo-sea { background: #f8d7da; color: #721c24; }
+        .ciclo-myp { background: #e7d4f5; color: #663399; }
+        
+        .autocomplete-container {
+            position: relative;
+            width: 100%;
+        }
+        
+        .autocomplete-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-top: none;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .autocomplete-list.active {
+            display: block;
+        }
+        
+        .autocomplete-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s;
+        }
+        
+        .autocomplete-item:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .autocomplete-item strong {
+            color: #667eea;
+        }
+        
+        .autocomplete-item small {
+            color: #999;
+            display: block;
+            font-size: 0.85em;
+            margin-top: 3px;
+        }
+        
+        .alumno-existe-warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+            display: none;
+        }
+        
+        .alumno-existe-warning.show {
+            display: block;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .stat-card h4 {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+        
+        .stat-card .number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .export-button {
+            background: #28a745;
+            margin: 20px 0;
+        }
+        
+        .export-button:hover {
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .modal-content h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .btn-cancel {
+            background: #6c757d;
+        }
+        
+        .btn-cancel:hover {
+            box-shadow: 0 5px 20px rgba(108, 117, 125, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // Datos de las asociaciones
+        const ASOCIACIONES = [
+            { id: 1, nombre: "Colisee la Vega", plazas: 20 },
+            { id: 2, nombre: "Madre de la Veracruz", plazas: 40 },
+            { id: 3, nombre: "Usera", plazas: 10 },
+            { id: 4, nombre: "Aspace", plazas: 12 },
+            { id: 5, nombre: "ADAS (Asprodes)", plazas: 15 },
+            { id: 6, nombre: "CACE Maria Auxiliadora", plazas: 8 },
+            { id: 7, nombre: "AVIVA", plazas: 8 }
+        ];
+        
+        const CICLOS = ["ADMIN", "DAM", "ASIR", "SEA", "MYP"];
+        
+        const ESTUDIANTES_DATOS = {
+            "ADMIN": [
+                "ARÉVALO SÁNCHEZ, MARCO",
+                "BENZIDANE, AMINA",
+                "BRADI DENEV, ASEN",
+                "CASAS MARTÍN, JOSÉ RAMÓN",
+                "CONTRERAS CRESPO, JOSÉ MARÍA",
+                "DOMÍNGUEZ SASTRE, RAQUEL",
+                "EFUA MANGUE, ANITA ROCIO",
+                "FADHLI, ABDELKADER",
+                "GALINDO NIETO, MANUEL",
+                "GARCÍA LORENZO, PEDRO",
+                "GONZÁLEZ HERNÁNDEZ, NEREA",
+                "GUTIÉRREZ VERGARA, JUAN PABLO",
+                "KHODZHANIIAZOV, TYMUR",
+                "LEDESMA GIMÉNEZ, MATIAS NAHUEL",
+                "MARIN VELEZ, CARLOS",
+                "MATEOS RAMOS, PABLO",
+                "MATILLA SÁNCHEZ, GONZALO ALFONSO",
+                "MAZKIARAN GAZTELUMENDI, BEÑAT",
+                "MEJÍA NÁJERA, IVANNA FABIOLA",
+                "MILOSLAVOV IVANOV, FERNANDO",
+                "MORIES ÁLVAREZ, PABLO",
+                "NIETO ZARZOSO, MARCOS",
+                "PANIAGUA MARCOS, IRENE",
+                "PÉREZ MARTÍN, VÍCTOR",
+                "RODRÍGUEZ MARTÍN, AINGERU",
+                "STEFANOV GEORGIEV, IVAYLO",
+                "TORRES SÁNCHEZ, IKER",
+                "YUNDA PATIÑO, ÁNGEL HUMBERTO"
+            ],
+            "DAM": [
+                "COMPAÑA CHOPE, QUITERIA",
+                "CORNEJO CORNEJO, JAZMINA FRANCISCA",
+                "CRESPO CORRAL, GUILLERMO",
+                "CRESPO HERNÁNDEZ, JOSÉ ÁNGEL",
+                "GALINDO PICÓN, LILIAN JISET",
+                "GAMA RAMIREZ, LUCIA MARIELA",
+                "GIMÉNEZ BURGOS, ALBA",
+                "HERNÁNDEZ DEL BRÍO, PABLO",
+                "LÓPEZ PÉREZ, SORAYA",
+                "LORENZO DOMÍNGUEZ, HUGO",
+                "MAHON OKOMO, JESUS",
+                "MARIN FARJE, JAZMIN ELIANA",
+                "MARTÍN BENITO, CLAUDIA",
+                "MARTÍNEZ AHUMADA, ALICIA",
+                "MBOMIO AYANG, CASTRO MANUEL EKÓ",
+                "MELENDEZ LOZANO, ALEXIS",
+                "MORALES SÁNCHEZ, FRANCISCO MIGUEL",
+                "MUM BOHO, ALEJANDRO",
+                "OBURU CHIMBO, FRANCISCO",
+                "PADILLA CARREÑO, ESTEFANY",
+                "PALACIOS HIGUERO, HÉCTOR",
+                "PARRAS TATO, LUCÍA",
+                "PEÑA MAYURI, CLAUDIA",
+                "RUBIO MACHACÓN, CLARA",
+                "SALAZAR ROJAS, ISABEL KATHERIN",
+                "TORRES ARAUZ, ANA GABRIELA",
+                "UZCÁTEGUI VERGARA, LISAURA TAHILY",
+                "VICENTE HERNÁNDEZ, SARA",
+                "VILCA CORRALES, SOLANS BRISET"
+            ],
+            "ASIR": [
+                "BROZAS MARTÍN, PABLO",
+                "BUENO FORTES, IGNACIO AGUSTÍN",
+                "CABALLERO ALCALDE, GABRIEL",
+                "CALVO BORGANA, ALEJANDRO",
+                "FERNÁNDEZ GARCÍA, CLAUDIA ANAHÍ",
+                "HERNÁNDEZ TORRES, DANIEL",
+                "HERRERO BLANCO, ESTHER",
+                "LEÓN RODRÍGUEZ, ÁLVARO DE",
+                "LUCAS MENDES, DAIANA DOMINGOS",
+                "MARTÍN SAN JOSÉ, JESÚS ALBERTO",
+                "MERINO GUERRA, ALBERTO",
+                "MUÑOZ GRANERO, DAMIÁN",
+                "OBAMA EYANG, ALFONSINA ANGUESOMO",
+                "OJEDA FLORES, JESÚS",
+                "PASCUAL MUELAS, DANIEL",
+                "PEPEKUKU SOHA, SOLEDAD",
+                "PÉREZ ALONSO, DANIEL",
+                "PRIETO ARIAS, MIGUEL ÁNGEL",
+                "ROVIRA VELASCO, WILMAR SNEYDER",
+                "SÁNCHEZ MAIDE, DIEGO",
+                "SERRANO BENGOA, IKER",
+                "SEVILLANO FERNÁNDEZ, BETSAIDA",
+                "VALIENTE CENTENO, ROBERTO"
+            ],
+            "SEA": [
+                "AGUIRRE RIBERA, LUIS NICOLAS",
+                "ÁLVAREZ MADRID, SARA",
+                "BERNAL MARTÍN, MARCOS",
+                "BLÁZQUEZ DE LA CRUZ, EVA",
+                "BRAVATAS PEREIRA, AITANA",
+                "BUENADICHA BERROCOSO, AITOR",
+                "CUTIRE HANCCO, JAIRO VIERI",
+                "EDU AVOMO, JUANA CRISTIANA OYE",
+                "FERNÁNDEZ GARCÍA, ALEJANDRO",
+                "FERNÁNDEZ MARTÍN, CLAUDIA",
+                "FUENTE MARTÍN, DIEGO DE LA",
+                "GARCÍA MARTÍN, MIRIAM",
+                "GARCÍA NIETO, ADRIANA",
+                "HERNANSAIZ DOMINGO, HUGO",
+                "LAURA GABRIEL, BRYAN ANTHONY",
+                "LÓPEZ ROSARIO, ERICK JAVIER",
+                "LORENZO RUBIO, PABLO",
+                "MACÍAS FERNÁNDEZ, LORENA",
+                "MÉNDEZ CORRAL, IRENE",
+                "MOLINA VEGA, NOA MARÍA",
+                "NAVARRO HERNÁNDEZ, ANABELLE",
+                "NDONG ANDEME, ESTEFANIA OBONO",
+                "NDONG NCHAMA, GENEROSA ANDEME",
+                "PÉREZ PÉREZ, PEDRO JOSÉ ALÍ",
+                "RAMOS SANTOS, MARINA",
+                "RICO GARCÍA, MARCOS",
+                "SALAZAR ROJAS, JOSE ANDERSON",
+                "TARFI, KAOUTAR",
+                "TWEMEH TWEMEH, ANGELIQUE"
+            ],
+            "MYP": [
+                "ALMARAZ SÁNCHEZ, JUAN LORENZO",
+                "ALONSO RUIZ, MIGUEL ÁNGEL",
+                "ARAUJO ASUNCIÓN, ANTONIO",
+                "BAIGORRIA PELETAY, LUCAS KEVIN",
+                "BASALLO SÁNCHEZ, LUIS ALBERTO",
+                "BERROCAL MEZQUITA, JUAN CARLOS",
+                "CANUTO HUÉLAMO, LUIS",
+                "CARPIO MORAN, VÍCTOR ADRIANO",
+                "CASAÑAS AYA, MALUC DANIEL NAHUM",
+                "EGIDO LUCAS, DANIEL",
+                "FLOREZ TORRES, ALFREDO",
+                "GARCÍA DOMÍNGUEZ, ALEJANDRA",
+                "GARRIDO PEREDA, ESTEBAN",
+                "GUINALDO HERNÁNDEZ, SERGIO",
+                "HSU, TAO-HSIEN",
+                "IRANZO HERNÁNDEZ, ALONSO",
+                "LAKHAILAT CHAGRAOUI, ANASS",
+                "LÓPEZ RÚIZ, ALEXIS DANIEL",
+                "MARTÍN MARTÍN, ALEJANDRO",
+                "MEDINA RICSI, DILAN ALEXANDER",
+                "MONSOMO ADA, JULIO DAMIAN",
+                "MONTES GARCÍA, ADRIÁN",
+                "MUACAMBANJI SENDA, DANIEL",
+                "PEÑA QUISPE, SONIA",
+                "RODERO GONZÁLEZ, ADRIÁN",
+                "TOMERO DE LA TORRIENTE, JULIO SAHAGÚN",
+                "VÁZQUEZ FRANCÉS, LUCÍA",
+                "VELASCO PASCUA, ALEJANDRO",
+                "VIERA SÁNCHEZ, JONAY",
+                "VIVAS GARCÍA, DARÍO"
+            ]
+        };
+        
+        function App() {
+            const [activeTab, setActiveTab] = useState('alumno');
+            const [nombre, setNombre] = useState('');
+            const [ciclo, setCiclo] = useState('');
+            const [preferencias, setPreferencias] = useState(Array(5).fill(''));
+            const [estudiantes, setEstudiantes] = useState(() => {
+                const saved = localStorage.getItem('estudiantes');
+                return saved ? JSON.parse(saved) : [];
+            });
+            const [mensaje, setMensaje] = useState('');
+            const [tipoMensaje, setTipoMensaje] = useState('');
+            const [showModal, setShowModal] = useState(false);
+            const [modalMessage, setModalMessage] = useState('');
+            const [loadingEstudiantes, setLoadingEstudiantes] = useState(false);
+            const [sugerencias, setSugerencias] = useState([]);
+            const [mostrarSugerencias, setMostrarSugerencias] = useState(false);
+            const [alumnoExiste, setAlumnoExiste] = useState(false);
+            
+            // Guardar estudiantes en localStorage
+            useEffect(() => {
+                localStorage.setItem('estudiantes', JSON.stringify(estudiantes));
+            }, [estudiantes]);
+            
+            const obtenerSugerencias = (texto) => {
+                if(!texto.trim()) {
+                    setSugerencias([]);
+                    setMostrarSugerencias(false);
+                    return;
+                }
+                
+                const textoBusqueda = texto.toLowerCase();
+                const sugerenciasEncontradas = [];
+                
+                // Buscar en todos los ciclos
+                Object.keys(ESTUDIANTES_DATOS).forEach(cicloNombre => {
+                    ESTUDIANTES_DATOS[cicloNombre].forEach(nombreEstudiante => {
+                        if(nombreEstudiante.toLowerCase().includes(textoBusqueda)) {
+                            sugerenciasEncontradas.push({
+                                nombre: nombreEstudiante,
+                                ciclo: cicloNombre
+                            });
+                        }
+                    });
+                });
+                
+                setSugerencias(sugerenciasEncontradas.slice(0, 8)); // Máximo 8 sugerencias
+                setMostrarSugerencias(sugerenciasEncontradas.length > 0);
+            };
+            
+            const cambiarNombre = (valor) => {
+                setNombre(valor);
+                obtenerSugerencias(valor);
+                
+                // Verificar si el alumno ya existe
+                const existe = estudiantes.some(e => e.nombre.toLowerCase() === valor.toLowerCase());
+                setAlumnoExiste(existe);
+            };
+            
+            const seleccionarEstudiante = (nombreCompleto, cicloAuto) => {
+                setNombre(nombreCompleto);
+                setSugerencias([]);
+                setMostrarSugerencias(false);
+                setCiclo(cicloAuto);
+                
+                // Verificar si el alumno ya existe
+                const existe = estudiantes.some(e => e.nombre.toLowerCase() === nombreCompleto.toLowerCase());
+                setAlumnoExiste(existe);
+            };
+            
+            const agregarEstudiante = () => {
+                // Validaciones
+                if (!nombre.trim()) {
+                    mostrarMensaje('Por favor ingresa tu nombre', 'error');
+                    return;
+                }
+                
+                if (!ciclo) {
+                    mostrarMensaje('Por favor selecciona tu ciclo', 'error');
+                    return;
+                }
+                
+                if (preferencias.some(p => !p)) {
+                    mostrarMensaje('Debes seleccionar 5 asociaciones en orden de preferencia', 'error');
+                    return;
+                }
+                
+                if (new Set(preferencias).size !== 5) {
+                    mostrarMensaje('No puedes seleccionar la misma asociación dos veces', 'error');
+                    return;
+                }
+                
+                // Verificar si ya existe
+                if (estudiantes.some(e => e.nombre.toLowerCase() === nombre.toLowerCase())) {
+                    mostrarMensaje('⚠️ Este alumno ya se ha registrado. Por favor usa otro nombre o solicita al administrador.', 'error');
+                    return;
+                }
+                
+                // Crear nuevo estudiante y asignar asociación
+                const nuevoEstudiante = {
+                    id: Date.now(),
+                    nombre: nombre.trim(),
+                    ciclo,
+                    preferencias: [...preferencias],
+                    asociacionAsignada: null,
+                    orden: estudiantes.length + 1
+                };
+                
+                // Lógica de asignación
+                for (let pref of preferencias) {
+                    const asocId = parseInt(pref);
+                    const asocIndex = nuevoEstudiante.asociacionAsignada ? -1 : 
+                        estudiantes.filter(e => e.asociacionAsignada === asocId).length;
+                    
+                    if (asocIndex === -1) continue;
+                    
+                    const asociacion = ASOCIACIONES.find(a => a.id === asocId);
+                    const estudiantesEnAsoc = estudiantes.filter(e => e.asociacionAsignada === asocId);
+                    
+                    if (estudiantesEnAsoc.length < asociacion.plazas) {
+                        // Verificar diversidad de ciclos
+                        const ciclosEnAsoc = estudiantesEnAsoc.map(e => e.ciclo);
+                        const puedeEntrar = !ciclosEnAsoc.includes(ciclo) || 
+                            ciclosEnAsoc.length < asociacion.plazas * 0.5;
+                        
+                        if (puedeEntrar) {
+                            nuevoEstudiante.asociacionAsignada = asocId;
+                            break;
+                        }
+                    }
+                }
+                
+                if (!nuevoEstudiante.asociacionAsignada) {
+                    mostrarMensaje('No hay plazas disponibles en tus preferencias. Por favor intenta más tarde.', 'error');
+                    return;
+                }
+                
+                setEstudiantes([...estudiantes, nuevoEstudiante]);
+                mostrarMensaje(`¡Registrado! Has sido asignado a: ${ASOCIACIONES.find(a => a.id === nuevoEstudiante.asociacionAsignada).nombre}`, 'success');
+                
+                // Limpiar formulario
+                setNombre('');
+                setCiclo('');
+                setPreferencias(Array(5).fill(''));
+            };
+            
+            const mostrarMensaje = (msg, tipo) => {
+                setMensaje(msg);
+                setTipoMensaje(tipo);
+                setTimeout(() => setMensaje(''), 5000);
+            };
+            
+            const cambiarPreferencia = (index, valor) => {
+                const nuevas = [...preferencias];
+                nuevas[index] = valor;
+                setPreferencias(nuevas);
+            };
+            
+            const generarReporte = () => {
+                let csv = "REPORTE DE ASIGNACIÓN DE ASOCIACIONES\n";
+                csv += `Fecha: ${new Date().toLocaleString('es-ES')}\n\n`;
+                
+                ASOCIACIONES.forEach(asoc => {
+                    const estudiantesAsoc = estudiantes.filter(e => e.asociacionAsignada === asoc.id);
+                    csv += `\n${asoc.nombre.toUpperCase()}\n`;
+                    csv += `Plazas disponibles: ${asoc.plazas} | Asignados: ${estudiantesAsoc.length} | Disponibles: ${asoc.plazas - estudiantesAsoc.length}\n`;
+                    csv += "Nombre,Ciclo\n";
+                    estudiantesAsoc.forEach(est => {
+                        csv += `${est.nombre},${est.ciclo}\n`;
+                    });
+                });
+                
+                csv += `\n\nRESUMEN GENERAL\n`;
+                csv += `Total de estudiantes: ${estudiantes.length}\n`;
+                CICLOS.forEach(ciclo => {
+                    csv += `${ciclo}: ${estudiantes.filter(e => e.ciclo === ciclo).length}\n`;
+                });
+                
+                // Agregar análisis de diversidad
+                csv += `\n\nANÁLISIS DE DIVERSIDAD POR ASOCIACIÓN\n`;
+                ASOCIACIONES.forEach(asoc => {
+                    const estudiantesAsoc = estudiantes.filter(e => e.asociacionAsignada === asoc.id);
+                    csv += `\n${asoc.nombre}:\n`;
+                    const ciclosEnAsoc = {};
+                    CICLOS.forEach(ciclo => {
+                        ciclosEnAsoc[ciclo] = estudiantesAsoc.filter(e => e.ciclo === ciclo).length;
+                    });
+                    Object.entries(ciclosEnAsoc).forEach(([ciclo, count]) => {
+                        csv += `  ${ciclo}: ${count}\n`;
+                    });
+                });
+                
+                descargarCSV(csv, 'reporte_asociaciones.csv');
+            };
+            
+            const descargarCSV = (contenido, nombre) => {
+                const elemento = document.createElement('a');
+                elemento.setAttribute('href', 'data:text/csv;charset=utf-8,' + encodeURIComponent(contenido));
+                elemento.setAttribute('download', nombre);
+                elemento.style.display = 'none';
+                document.body.appendChild(elemento);
+                elemento.click();
+                document.body.removeChild(elemento);
+            };
+            
+            const limpiarDatos = () => {
+                setShowModal(true);
+                setModalMessage('¿Estás seguro de que deseas eliminar todos los datos? Esta acción no se puede deshacer.');
+            };
+            
+            const confirmarLimpieza = () => {
+                setEstudiantes([]);
+                setShowModal(false);
+                mostrarMensaje('Todos los datos han sido eliminados', 'success');
+            };
+            
+            const cargarTodosEstudiantes = () => {
+                setLoadingEstudiantes(true);
+                
+                // Crear lista de estudiantes con preferencias aleatorias
+                const nuevosEstudiantes = [];
+                let orden = 1;
+                
+                Object.keys(ESTUDIANTES_DATOS).forEach(ciclo => {
+                    ESTUDIANTES_DATOS[ciclo].forEach(nombre => {
+                        // Generar preferencias aleatorias
+                        const idsAsociaciones = ASOCIACIONES.map(a => a.id.toString());
+                        const prefsAleatorias = [...idsAsociaciones].sort(() => Math.random() - 0.5);
+                        
+                        // Buscar la primera asociación con plazas disponibles
+                        let asociacionAsignada = null;
+                        for (let pref of prefsAleatorias) {
+                            const asocId = parseInt(pref);
+                            const estudiantesEnAsoc = nuevosEstudiantes.filter(e => e.asociacionAsignada === asocId);
+                            const asociacion = ASOCIACIONES.find(a => a.id === asocId);
+                            
+                            if (estudiantesEnAsoc.length < asociacion.plazas) {
+                                // Verificar diversidad de ciclos
+                                const ciclosEnAsoc = estudiantesEnAsoc.map(e => e.ciclo);
+                                const ciclosUnicos = new Set(ciclosEnAsoc).size;
+                                
+                                // Permitir si hay menos de 5 ciclos o si el porcentaje de este ciclo no excede 50%
+                                const countCicloActual = ciclosEnAsoc.filter(c => c === ciclo).length;
+                                const porcentajeCiclo = (countCicloActual + 1) / asociacion.plazas;
+                                
+                                if (ciclosUnicos < 5 || porcentajeCiclo <= 0.4) {
+                                    asociacionAsignada = asocId;
+                                    break;
+                                }
+                            }
+                        }
+                        
+                        // Si aún no se asignó, buscar en cualquier asociación con plazas
+                        if (!asociacionAsignada) {
+                            for (let asoc of ASOCIACIONES) {
+                                const estudiantesEnAsoc = nuevosEstudiantes.filter(e => e.asociacionAsignada === asoc.id);
+                                if (estudiantesEnAsoc.length < asoc.plazas) {
+                                    asociacionAsignada = asoc.id;
+                                    break;
+                                }
+                            }
+                        }
+                        
+                        if (asociacionAsignada) {
+                            nuevosEstudiantes.push({
+                                id: Date.now() + Math.random(),
+                                nombre: nombre.trim(),
+                                ciclo,
+                                preferencias: prefsAleatorias,
+                                asociacionAsignada,
+                                orden
+                            });
+                            orden++;
+                        }
+                    });
+                });
+                
+                setEstudiantes(nuevosEstudiantes);
+                setLoadingEstudiantes(false);
+                mostrarMensaje(`✓ Cargados ${nuevosEstudiantes.length} estudiantes exitosamente`, 'success');
+            };
+            
+            return (
+                <div className="container">
+                    <div className="header">
+                        <h1>🎓 Gestión de Reparto de Asociaciones</h1>
+                        <p>Sistema de Asignación por Preferencia</p>
+                    </div>
+                    
+                    <div className="tabs">
+                        <button 
+                            className={`tab-button ${activeTab === 'alumno' ? 'active' : ''}`}
+                            onClick={() => setActiveTab('alumno')}
+                        >
+                            👤 Alumno
+                        </button>
+                        <button 
+                            className={`tab-button ${activeTab === 'admin' ? 'active' : ''}`}
+                            onClick={() => setActiveTab('admin')}
+                        >
+                            📊 Administrador
+                        </button>
+                    </div>
+                    
+                    {/* TAB ALUMNO */}
+                    <div className={`tab-content ${activeTab === 'alumno' ? 'active' : ''}`}>
+                        <h2>Registro de Alumno</h2>
+                        <p style={{color: '#666', marginBottom: '20px'}}>
+                            Completa el formulario y selecciona tus 5 asociaciones en orden de preferencia. 
+                            Serás asignado a la primera que tenga plazas disponibles.
+                        </p>
+                        
+                        {mensaje && (
+                            <div className={`${tipoMensaje}-message`}>
+                                {mensaje}
+                            </div>
+                        )}
+                        
+                        <div className="form-group">
+                            <label>Nombre Completo *</label>
+                            <div className="autocomplete-container">
+                                <input 
+                                    type="text" 
+                                    value={nombre}
+                                    onChange={(e) => cambiarNombre(e.target.value)}
+                                    onFocus={() => nombre && setMostrarSugerencias(sugerencias.length > 0)}
+                                    placeholder="Comienza a escribir tu nombre..."
+                                />
+                                {mostrarSugerencias && (
+                                    <div className={`autocomplete-list ${mostrarSugerencias ? 'active' : ''}`}>
+                                        {sugerencias.map((sugerencia, idx) => (
+                                            <div 
+                                                key={idx}
+                                                className="autocomplete-item"
+                                                onClick={() => seleccionarEstudiante(sugerencia.nombre, sugerencia.ciclo)}
+                                            >
+                                                <strong>{sugerencia.nombre}</strong>
+                                                <small>Ciclo: {sugerencia.ciclo}</small>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                            {alumnoExiste && (
+                                <div className="alumno-existe-warning show">
+                                    ⚠️ Este alumno ya está registrado en el sistema
+                                </div>
+                            )}
+                        </div>
+                        
+                        <div className="form-group">
+                            <label>Ciclo Formativo *</label>
+                            <select value={ciclo} onChange={(e) => setCiclo(e.target.value)}>
+                                <option value="">-- Selecciona tu ciclo --</option>
+                                {CICLOS.map(c => (
+                                    <option key={c} value={c}>{c}</option>
+                                ))}
+                            </select>
+                        </div>
+                        
+                        <div className="preferences-container">
+                            <h3 style={{marginBottom: '15px'}}>Preferencias de Asociaciones *</h3>
+                            <p style={{color: '#666', fontSize: '0.9em', marginBottom: '15px'}}>
+                                Selecciona las asociaciones en orden de preferencia (1ª opción, 2ª opción, etc.)
+                            </p>
+                            
+                            {preferencias.map((pref, idx) => (
+                                <div key={idx} className="preference-row">
+                                    <span className="preference-number">Opción {idx + 1}:</span>
+                                    <select 
+                                        value={pref}
+                                        onChange={(e) => cambiarPreferencia(idx, e.target.value)}
+                                    >
+                                        <option value="">-- Selecciona --</option>
+                                        {ASOCIACIONES.map(asoc => (
+                                            <option key={asoc.id} value={asoc.id}>
+                                                {asoc.nombre} ({asoc.plazas} plazas)
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                            ))}
+                        </div>
+                        
+                        <button onClick={agregarEstudiante} style={{width: '100%'}}>
+                            ✓ Registrar Inscripción
+                        </button>
+                    </div>
+                    
+                    {/* TAB ADMIN */}
+                    <div className={`tab-content ${activeTab === 'admin' ? 'active' : ''}`}>
+                        <h2>Panel de Administración</h2>
+                        
+                        {estudiantes.length === 0 && (
+                            <div className="info-message">
+                                <strong>ℹ️ Inicio del Sistema</strong><br/>
+                                No hay estudiantes cargados. Puedes cargar todos los 140 estudiantes automáticamente usando el botón de abajo.
+                            </div>
+                        )}
+                        
+                        <div style={{display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap'}}>
+                            <button 
+                                className="export-button" 
+                                onClick={cargarTodosEstudiantes}
+                                disabled={loadingEstudiantes}
+                                style={{background: loadingEstudiantes ? '#ccc' : '#28a745'}}
+                            >
+                                {loadingEstudiantes ? '⏳ Cargando...' : '📥 Cargar todos los estudiantes (140)'}
+                            </button>
+                            <button 
+                                className="export-button" 
+                                onClick={generarReporte}
+                                disabled={estudiantes.length === 0}
+                                style={{background: estudiantes.length === 0 ? '#ccc' : '#17a2b8'}}
+                            >
+                                📊 Descargar Reporte CSV
+                            </button>
+                            <button 
+                                style={{background: '#dc3545'}} 
+                                onClick={limpiarDatos}
+                                disabled={estudiantes.length === 0}
+                            >
+                                🗑️ Limpiar Datos
+                            </button>
+                        </div>
+                        
+                        {estudiantes.length > 0 && (
+                            <div className="stats">
+                                <div className="stat-card">
+                                    <h4>Total de Estudiantes</h4>
+                                    <div className="number">{estudiantes.length}</div>
+                                </div>
+                                {CICLOS.map(ciclo => (
+                                    <div key={ciclo} className="stat-card">
+                                        <h4>{ciclo}</h4>
+                                        <div className="number">{estudiantes.filter(e => e.ciclo === ciclo).length}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                        
+                        {ASOCIACIONES.map(asoc => {
+                            const estudiantesAsoc = estudiantes.filter(e => e.asociacionAsignada === asoc.id);
+                            const disponibles = asoc.plazas - estudiantesAsoc.length;
+                            const porcentaje = (estudiantesAsoc.length / asoc.plazas) * 100;
+                            
+                            return (
+                                <div key={asoc.id} className="report-section">
+                                    <h3>
+                                        {asoc.nombre}
+                                        <span style={{float: 'right', fontSize: '0.8em'}}>
+                                            {estudiantesAsoc.length}/{asoc.plazas} ({disponibles} disponibles)
+                                        </span>
+                                    </h3>
+                                    <div className="report-content">
+                                        <div style={{
+                                            background: `linear-gradient(to right, #667eea ${porcentaje}%, #e0e0e0 ${porcentaje}%)`,
+                                            height: '8px',
+                                            borderRadius: '4px',
+                                            marginBottom: '15px'
+                                        }}></div>
+                                        
+                                        {estudiantesAsoc.length === 0 ? (
+                                            <p style={{color: '#999', fontStyle: 'italic'}}>Sin estudiantes asignados</p>
+                                        ) : (
+                                            estudiantesAsoc.sort((a, b) => a.orden - b.orden).map(est => (
+                                                <div key={est.id} className="student-item">
+                                                    <strong>{est.nombre}</strong>
+                                                    <span className={`ciclo-badge ciclo-${est.ciclo.toLowerCase()}`}>
+                                                        {est.ciclo}
+                                                    </span>
+                                                </div>
+                                            ))
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                    
+                    {/* MODAL */}
+                    <div className={`modal ${showModal ? 'active' : ''}`}>
+                        <div className="modal-content">
+                            <h2>⚠️ Confirmar Acción</h2>
+                            <p>{modalMessage}</p>
+                            <div className="modal-buttons">
+                                <button className="btn-cancel" onClick={() => setShowModal(false)}>
+                                    Cancelar
+                                </button>
+                                <button onClick={confirmarLimpieza} style={{background: '#dc3545'}}>
+                                    Eliminar Todo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+        
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>

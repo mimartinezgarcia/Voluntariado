@@ -1,0 +1,221 @@
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║           🌍 CLOUDFLARE PAGES - GUÍA DE PUBLICACIÓN           ║
+║                                                                ║
+║              Paso a paso después de GitHub                    ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+
+PASO 1️⃣: VERIFICAR GITHUB
+════════════════════════════════════════════════════════════════
+
+Ve a tu repositorio en GitHub:
+   https://github.com/mimartinezgarcia/Voluntariado
+
+Verifica que ves tus archivos:
+   ✅ index.html
+   ✅ package.json
+   ✅ wrangler.toml
+   ✅ README.md
+   ✅ Y otros archivos
+
+Si los ves → Continúa con Paso 2
+
+
+PASO 2️⃣: CREAR CUENTA EN CLOUDFLARE (si no la tienes)
+════════════════════════════════════════════════════════════════
+
+Ve a: https://dash.cloudflare.com/sign-up
+
+   1. Haz clic en "Sign up"
+   2. Proporciona tu email
+   3. Crea una contraseña
+   4. Verifica tu email
+   5. Completa el registro
+
+✅ Es gratis
+✅ No necesita tarjeta de crédito
+
+
+PASO 3️⃣: CONECTAR GITHUB A CLOUDFLARE
+════════════════════════════════════════════════════════════════
+
+1. Ve a: https://dash.cloudflare.com
+
+2. En el menú izquierdo, haz clic en:
+   "Workers & Pages"
+
+3. Selecciona "Pages"
+
+4. Haz clic en:
+   "Create application"
+
+5. Haz clic en:
+   "Connect to Git"
+
+6. Selecciona:
+   "GitHub"
+
+7. Haz clic en:
+   "Authorize Cloudflare"
+
+   (GitHub pedirá permiso - acepta)
+
+8. Busca tu repositorio:
+   "Voluntariado"
+
+9. Haz clic en:
+   "Begin Setup"
+
+
+PASO 4️⃣: CONFIGURAR EL BUILD
+════════════════════════════════════════════════════════════════
+
+Verás un formulario con estos campos:
+
+📋 Project name:
+   └─ Puedes dejarlo como: voluntariado
+
+🌳 Production branch:
+   └─ Debe ser: main
+
+🔨 Build command:
+   └─ Déjalo VACÍO (no escribas nada)
+
+📁 Build output directory:
+   └─ Escribe un punto: .
+
+🔗 Root directory:
+   └─ Déjalo VACÍO (opcional)
+
+Luego haz clic en:
+   "Save and Deploy"
+
+
+════════════════════════════════════════════════════════════════
+⏳ ESPERANDO DEPLOY
+════════════════════════════════════════════════════════════════
+
+Cloudflare construirá tu sitio automáticamente:
+
+   • Verás un progreso: "Building..."
+   • Luego: "Deploying..."
+   • Finalmente: "Success!"
+
+Esto toma 1-2 minutos aproximadamente.
+
+
+PASO 5️⃣: TU SITIO ESTÁ VIVO!
+════════════════════════════════════════════════════════════════
+
+Cuando veas "Success!", verás una URL como:
+
+   https://voluntariado-xxxxxxx.pages.dev
+
+O simplemente:
+
+   https://voluntariado.pages.dev
+
+¡Haz clic y abre tu aplicación!
+
+
+════════════════════════════════════════════════════════════════
+✨ AHORA YA FUNCIONA EN INTERNET
+════════════════════════════════════════════════════════════════
+
+Tu aplicación está publicada y es accesible desde:
+   • Cualquier dispositivo
+   • Cualquier lugar del mundo
+   • Sin servidor backend
+
+Características:
+   ✅ Autocompletado inteligente
+   ✅ Validación de duplicados
+   ✅ 140 estudiantes preconfigurados
+   ✅ Panel de administrador
+   ✅ Reportes CSV
+   ✅ Totalmente offline
+
+
+════════════════════════════════════════════════════════════════
+🔄 FUTURAS ACTUALIZACIONES
+════════════════════════════════════════════════════════════════
+
+Si quieres cambiar algo en el futuro:
+
+1. Edita los archivos en tu máquina
+2. Haz: git add .
+3. Haz: git commit -m "Mi cambio"
+4. Haz: git push
+5. Cloudflare detecta el cambio automáticamente
+6. Se redeploya en 1-2 minutos
+7. ¡Los cambios están en vivo!
+
+
+════════════════════════════════════════════════════════════════
+🎯 TAREAS OPCIONALES (Para después)
+════════════════════════════════════════════════════════════════
+
+Usar dominio personalizado:
+   └─ Ve a Cloudflare → Pages → Proyecto → Custom domain
+   └─ Agrega tu dominio
+
+Configurar HTTPS:
+   └─ Cloudflare lo hace automáticamente ✓
+
+Monitorear despliegues:
+   └─ Cloudflare → Pages → Proyecto → Deployments
+
+Ver analytics:
+   └─ Cloudflare → Pages → Proyecto → Analytics
+
+
+════════════════════════════════════════════════════════════════
+❓ PROBLEMAS COMUNES
+════════════════════════════════════════════════════════════════
+
+P: Mi sitio muestra 404
+R: Espera 2 minutos a que termine el deploy
+
+P: Veo una página en blanco
+R: Presiona Ctrl+Shift+R para limpiar caché
+
+P: Los cambios no aparecen
+R: Espera a que Cloudflare termine de redeploy
+
+P: No me sale el botón "Connect to Git"
+R: Verifica que estés logeado en Cloudflare
+
+P: GitHub no se conecta
+R: Autoriza Cloudflare en la pantalla de GitHub
+
+
+════════════════════════════════════════════════════════════════
+📊 INFORMACIÓN DE TU SITIO
+════════════════════════════════════════════════════════════════
+
+Repositorio:    https://github.com/mimartinezgarcia/Voluntariado
+Sitio web:      https://voluntariado.pages.dev
+Cloudflare:     https://dash.cloudflare.com
+Plan:           Gratuito (suficiente para tu uso)
+Coste:          €0/mes
+SSL/HTTPS:      ✅ Automático
+CDN Global:     ✅ Cloudflare
+
+
+════════════════════════════════════════════════════════════════
+🎉 ¡LISTO!
+════════════════════════════════════════════════════════════════
+
+Tu aplicación está en internet de forma:
+   ✅ Gratuita
+   ✅ Rápida (CDN global)
+   ✅ Segura (HTTPS automático)
+   ✅ Fácil de actualizar
+   ✅ Con dominio personalizado (opcional)
+
+Puedes compartir la URL con cualquiera y funciona
+desde cualquier dispositivo.
+
+════════════════════════════════════════════════════════════════

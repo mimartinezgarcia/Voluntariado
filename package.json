@@ -1,0 +1,23 @@
+{
+  "name": "gestor-reparto-asociaciones",
+  "version": "1.0.0",
+  "description": "Aplicación web para gestionar el reparto de estudiantes a asociaciones",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build required - static site'",
+    "start": "python -m http.server 8000"
+  },
+  "keywords": [
+    "asociaciones",
+    "estudiantes",
+    "reparto",
+    "asignacion",
+    "React"
+  ],
+  "author": "Administración",
+  "license": "MIT",
+  "engines": {
+    "node": "18.x"
+  }
+}

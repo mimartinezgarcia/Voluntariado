@@ -1,0 +1,27 @@
+# Configuración para Cloudflare Pages
+
+## Información del Proyecto
+
+nombre = "gestor-reparto-asociaciones"
+descripcion = "Gestor de Reparto de Asociaciones - Aplicación para distribuir estudiantes"
+
+## Configuración de Build
+
+[build]
+command = "echo 'No build required'"
+output_dir = "."
+
+## Configuración de Rutas y Redirecciones
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+
+## Encabezados de Seguridad
+
+[env.production.build.env]
+NODE_ENV = "production"
+
+## Configuración de GitHub (si deseas conectar con GitHub)
+# gh-pages branch = "main"
